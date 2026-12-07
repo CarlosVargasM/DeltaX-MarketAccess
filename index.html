@@ -6,6 +6,7 @@
 <title>DeltaX | Acceso a mercados</title>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.mjs"></script>
+<script type="module" src="hdx-prices-ui.mjs"></script>
 </head>
 <body data-project="MarketAccess" data-columns="comprador,producto,precio_kg,volumen_kg,costo_entrega">
 <main>
@@ -26,6 +27,7 @@
 <div class="scroll"><table hidden><thead></thead><tbody></tbody></table></div>
 <p><button id="download" disabled>Exportar resultados CSV</button> <button id="receipt" disabled>Descargar ficha de trazabilidad</button></p>
 </section>
+<section aria-labelledby="hdx-title"><h2 id="hdx-title">Precios publicados — WFP/HDX</h2><p>Consulta el catálogo por país; conserva unidad, moneda, mercado y tipo de precio, sin convertirlos en ofertas comerciales.</p><div class="controls"><button type="button" id="hdx-query">Buscar recursos oficiales</button><label>Recurso CSV<select id="hdx-resources"></select></label><button type="button" id="hdx-load" disabled>Consultar precios</button><button type="button" id="hdx-export" disabled>Exportar precios</button></div><output id="hdx-status" aria-live="polite"></output><div class="scroll"><table><thead><tr><th>Fecha</th><th>Mercado</th><th>Admin 1</th><th>Admin 2</th><th>Producto</th><th>Unidad</th><th>Moneda</th><th>Tipo</th><th>Calificación</th><th>Precio</th></tr></thead><tbody id="hdx-rows"></tbody></table></div></section>
 </main>
 </body>
 </html>
