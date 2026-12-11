@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeltaX | Acceso a mercados</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+<script type="module" src="hdx-prices-ui.mjs"></script>
+</head>
+<body data-project="MarketAccess" data-columns="comprador,producto,precio_kg,volumen_kg,costo_entrega">
+<main>
+<header><img class="torogoz" src="torogoz.png" alt="Torogoz DeltaX"><div class="brand">Delta<span>X</span></div><h1>Acceso a mercados</h1></header>
+<form>
+<p>Ofertas para el mismo producto y volumen, en moneda local.</p>
+<div class="controls">
+<label>País<select id="country"><option>El Salvador</option><option>República Dominicana</option><option>Perú</option><option>Panamá</option></select></label>
+<label>Archivo de campo<input type="file" id="file" accept=".csv,text/csv" required></label>
+<label>Referencia de la fuente (opcional)<input id="source-reference" maxlength="240"></label>
+<label>Fecha de los datos (opcional)<input type="date" id="source-date"></label>
+<button>Analizar</button>
+</div>
+<p>CSV UTF-8 separado por comas, con punto decimal. Encabezados <code>comprador,producto,precio_kg,volumen_kg,costo_entrega</code>.</p>
+</form>
+<section aria-label="Resultados">
+<output aria-live="polite">Selecciona un archivo para comenzar.</output>
+<div class="scroll"><table hidden><thead></thead><tbody></tbody></table></div>
+<p><button id="download" disabled>Exportar resultados CSV</button> <button id="receipt" disabled>Descargar ficha de trazabilidad</button></p>
+</section>
+<section aria-labelledby="hdx-title"><h2 id="hdx-title">Precios publicados — WFP/HDX</h2><p>Consulta el catálogo por país; conserva unidad, moneda, mercado y tipo de precio, sin convertirlos en ofertas comerciales.</p><div class="controls"><button type="button" id="hdx-query">Buscar recursos oficiales</button><label>Recurso CSV<select id="hdx-resources"></select></label><button type="button" id="hdx-load" disabled>Consultar precios</button><button type="button" id="hdx-export" disabled>Exportar precios</button></div><output id="hdx-status" aria-live="polite"></output><div class="scroll"><table><thead><tr><th>Fecha</th><th>Mercado</th><th>Admin 1</th><th>Admin 2</th><th>Producto</th><th>Unidad</th><th>Moneda</th><th>Tipo</th><th>Calificación</th><th>Precio</th></tr></thead><tbody id="hdx-rows"></tbody></table></div></section>
+</main>
+</body>
+</html>
